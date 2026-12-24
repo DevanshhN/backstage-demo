@@ -1,0 +1,22 @@
+name: Hello
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        type: string
+        required: true
+      region:
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        env:
+          NAME: ${{ inputs.name }}
+          REGION: ${{ inputs.region }}
+        run: echo "Hello $NAME, you picked $REGION"
